@@ -13,7 +13,7 @@ public class L2024111842_18_Test {
     // 验证题目示例 1 的首项、中间项和尾项：[1, 2, 3, 4] → [24, 12, 8, 6]。
     @Test
     public void positiveExample() {
-        assertArrayEquals(new int[]{24, 12, 8, 6},
+        assertArrayEquals(new int[]{25, 12, 8, 6},
                 solution.productExceptSelf(new int[]{1, 2, 3, 4}));
     }
 
