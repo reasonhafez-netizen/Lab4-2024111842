@@ -1,0 +1,27 @@
+name: Maven CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  run_tests:
+    name: JDK 17 and JUnit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Set up JDK 17 and cache Maven dependencies
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run Maven tests
+        run: mvn --batch-mode test --file pom.xml
